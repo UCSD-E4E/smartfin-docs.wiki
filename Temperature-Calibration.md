@@ -14,3 +14,14 @@ And a zoom in of a bath temperature change:
 
 
 By the way, CTD is conductivity temperature depth sensor—the workhorse of oceanography. It is our "gold standard" to which we're calibrating the Smartfins. Its response time is shorter than seconds, I believe, so CTD temp for our purposes is water bath temp.
+
+# Smartfin FW v3.20.0 or later
+The Temperature Calibration mode introduced in fw v3.20.0 is defined by 4 parameters: p0, p1, n0, n1. p0 and p1 control the burst and measurement periods, respectively.  n0 and n1 control the burst and measurement counts, respectively.  The temperature calibration capture state is characterized by 2 parameters: i0, i1.  i0 and i1 maintain the burst and measurement indices, respectively.  If the time of entry to the start of this task is t0, then the time of each measurement is given by i1 * p1 + i0 * p0, where i1 < n1 and i0 < n0.
+
+Normally, we expect:
+- n0 = 14
+- n1 = 300
+- p0 = 3600
+- p1 = 1
+
+This results in 14 bursts, once an hour, with each burst being 300 measurements at 1 Hz.
